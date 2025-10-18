@@ -1,7 +1,7 @@
 {
-    "name": "@codecrafters/build-your-own-sqlite",
+    "name": "sqlite",
     "version": "1.0.0",
-    "description": "Build your own SQLite challenge, from CodeCrafters",
+    "description": "Build your own SQLite by hamza goraya",
     "main": "main.js",
     "type": "module",
     "scripts": {

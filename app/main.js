@@ -1,23 +1,24 @@
 import { open } from "fs/promises";
+import { HEADER_SIZE, PAGE_HEADER_SIZE, PAGE_SIZE } from "./constants.js";
 
 const databaseFilePath = process.argv[2];
 const command = process.argv[3];
 
-if (command === ".dbinfo") {
+if (command === ".dbinfo" || command === ".tables") {
   const databaseFileHandler = await open(databaseFilePath, "r");
 
   const { buffer } = await databaseFileHandler.read({
-    length: 100,
+    length: HEADER_SIZE + PAGE_SIZE,
     position: 0,
-    buffer: Buffer.alloc(100),
+    buffer: Buffer.alloc(HEADER_SIZE + PAGE_SIZE),
   });
 
-  // You can use print statements as follows for debugging, they'll be visible when running tests.
-  console.error("Logs from your program will appear here!");
-
-  // Uncomment this to pass the first stage
-  // const pageSize = buffer.readUInt16BE(16); // page size is 2 bytes starting at offset 16
-  // console.log(`database page size: ${pageSize}`);
+  const pageSize = buffer.readUInt16BE(16);
+  console.log(`Database page size:${pageSize}`);
+  const numberOfTables = buffer.readUInt16BE(100 + 3);
+  console.log(`Number of tables:${numberOfTables}`);
+  const numberOfCells = buffer.readUInt16BE(100 + 1);
+  console.log(`Number of cells:${numberOfCells}`);
 } else {
   throw `Unknown command ${command}`;
 }
